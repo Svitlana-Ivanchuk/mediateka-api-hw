@@ -45,3 +45,7 @@ Throw errors from services with `createError` from `http-errors`, or a `ZodError
 - `generated/` is gitignored Prisma output, and the app does not start without it. `npm run setup` creates it. After a change to `prisma/schema.prisma`, run `npx prisma generate`; the Zod enums come from it.
 - `npm run db:reset` deletes all data in `dev.db`. Ask the user before you run it.
 - `npm test` deletes `test.db`, creates it again and applies the migrations. It does not touch `dev.db`.
+
+## Git
+
+- When the user asks for a commit, commit directly to `main`, without a new branch.
