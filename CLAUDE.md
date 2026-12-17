@@ -4,7 +4,7 @@ REST API for a personal media list. Node runs the `.ts` files directly; there is
 
 ## Docs
 
-- `PRD.md`: product behaviour, business rules and open questions. Read it before you add or change an endpoint, a validation rule, or anything that touches status, rating, completion date, deletion or access. If the task depends on an open question there, ask the user first.
+- `PRD.md`: product behaviour, business rules and open questions. Read it before you add or change an endpoint, a validation rule, or anything that touches status, rating, completion date, deletion or access. If the task depends on an open question there, or the task or the code contradicts a rule there, stop and ask the user.
 
 ## Checks
 
@@ -13,9 +13,13 @@ Run all of these after every change:
 - `npm test`
 - `npm run lint`
 - `npm run typecheck`
-- `npm run format:check` (covers Markdown too)
+- `npm run format:check`
+
+If your change breaks a check, fix the code. If a check failed before your change, report it and leave it.
 
 ## Reuse these
+
+Before you write a helper, schema or middleware, look for an existing one here and in `src/`, and extend it.
 
 | Need                                     | Use                                                                                              |
 | ---------------------------------------- | ------------------------------------------------------------------------------------------------ |
@@ -25,7 +29,7 @@ Run all of these after every change:
 | Read, set or clear the session cookie    | `readSessionToken`, `setSessionCookie`, `clearSessionCookie` in `src/middleware/authenticate.ts` |
 | Hash a session token                     | `hashToken` in `src/helpers/hash-token.ts`                                                       |
 | Compute status, rating and `completedAt` | `applyCompletionRule` in `src/media/completion-rule.ts`                                          |
-| Media fields in a response               | `mediaSelect` in `src/media/media.service.ts` (export it if another file needs it)               |
+| Media fields in a response               | `mediaSelect` in `src/media/media.service.ts`                                                    |
 | Media type, status or rating in a schema | `mediaTypeSchema`, `mediaStatusSchema`, `ratingSchema` in `src/media/media.schema.ts`            |
 | Media id in the path                     | `mediaIdParamsSchema` in `src/media/media.schema.ts`                                             |
 | Media create, update or list input       | `createMediaSchema`, `updateMediaSchema`, `listMediaQuerySchema` in `src/media/media.schema.ts`  |
