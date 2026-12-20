@@ -158,17 +158,19 @@ paths:
       tags: [media]
       summary: List media items
       description: |
-        Newest items first, in pages, with an optional status filter.
+        Newest items first, in pages, with an optional status filter and an
+        optional type filter. The two filters work together.
 
         With `sort=rating`, items are sorted by rating instead: the highest
         rating first, or the lowest with `order=asc`. Items without a rating
         come last in both directions. Items with the same rating come newest
-        first. The status filter applies first, then the sort, then the pages.
+        first. The filters apply first, then the sort, then the pages.
       operationId: listMedia
       security:
         - cookieAuth: []
       parameters:
         - $ref: "#/components/parameters/StatusFilter"
+        - $ref: "#/components/parameters/TypeFilter"
         - $ref: "#/components/parameters/Page"
         - $ref: "#/components/parameters/PerPage"
         - $ref: "#/components/parameters/Sort"
@@ -324,6 +326,25 @@ components:
       description: Return only items with this status.
       schema:
         $ref: "#/components/schemas/MediaStatus"
+    TypeFilter:
+      name: type
+      in: query
+      required: false
+      description: |
+        Return only items of these types. Repeat the parameter for several
+        types: `type=book&type=game`. Without it, items of all types come.
+        Spaces before and after a value are removed, and a repeated type
+        counts once. After that, a request holds at most as many values as
+        there are types. Values are case-sensitive. Unknown or empty values
+        return 400 with one message in `errors.type` that names all of them.
+      # No `default` and no `maxItems`: the page then sends `type` only when a
+      # type is picked, and the API accepts a type repeated any number of times.
+      style: form
+      explode: true
+      schema:
+        type: array
+        items:
+          $ref: "#/components/schemas/MediaType"
     Page:
       name: page
       in: query

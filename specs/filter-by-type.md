@@ -14,7 +14,8 @@ A user can see only the media types they care about right now, such as only book
 - The values of `type` are the four media types: `book`, `movie`, `series`, `game`.
 - The client picks one type or several. For several types, the client repeats the parameter: `?type=book&type=game`.
 - The list holds the items whose type is any of the picked types.
-- The same type given more than once counts as given once: `?type=book&type=book` returns 200 and the same list as `?type=book`. There is no limit on the number of `type` values.
+- The same type given more than once counts as given once: `?type=book&type=book` returns 200 and the same list as `?type=book`.
+- After spaces and repeats are removed, a request holds at most as many `type` values as there are media types: four now, five when a fifth type is added. More values always include an unknown or empty one, so such a request returns the same 400 as any unknown value.
 - Spaces before and after a value are removed: `type=%20book` is `book`.
 - Without `type`, the list holds items of all types, as now.
 
@@ -31,7 +32,7 @@ A user can see only the media types they care about right now, such as only book
 - An unknown value of `type` returns 400 with a field error for `type`. This holds when the request also has known types: `?type=book&type=comic` returns 400, not a list of books.
 - Values are case-sensitive: `type=Book` is an unknown value and returns 400.
 - An empty value of `type` returns 400 with a field error for `type`: `?type=` and `?type=book&type=` both return 400. A value of only spaces, such as `type=%20`, is empty after the spaces are removed.
-- When several values of `type` are unknown or empty, `errors.type` holds one message that names all of them: `?type=comic&type=` returns one message that names `comic` and the empty value.
+- When several values of `type` are unknown or empty, `errors.type` holds one message that names all of them: `?type=comic&type=` returns one message that names `comic` and the empty value. The message names each invalid value once, after spaces are removed, in the order of the request: `?type=comic&type=%20comic` names `comic` once.
 - When other query parameters are also invalid, the response holds the errors for all of them at once: `?type=comic&status=x` returns field errors for both `type` and `status`.
 - The errors use the usual error body, `{ message, errors }`.
 
@@ -54,6 +55,8 @@ A user can see only the media types they care about right now, such as only book
 - A comma-separated value, such as `?type=book,game`: `book,game` is not one of the four types, so it returns 400.
 - A repeat that differs only by spaces, such as `?type=book&type=%20book`: after the spaces are removed both values are `book`, so it returns 200 and the same list as `?type=book`.
 - A repeat next to an unknown value, such as `?type=book&type=book&type=comic`: the repeat is not an error, so it returns 400 with a message that names only `comic`.
+- All four types and one more value, such as `?type=book&type=movie&type=series&type=game&type=comic`: five values after repeats are removed, so it returns 400 with a message that names only `comic`.
+- The same type five times, such as `type=book` repeated five times: one value after repeats are removed, so it returns 200 and the same list as `?type=book`.
 - A page past the last one: the same result as now, with `totalItems` and `totalPages` for the filtered items.
 - An item changes its type: it appears under its new type and no longer under its old one.
 - Items of another user never appear, with or without `type`.
@@ -73,7 +76,9 @@ Answered by the user:
 
 - Can the client pick several types in one request? Yes.
 - How does the client pass several types? By repeating the parameter: `?type=book&type=game`.
-- What does the same type given twice return? 200, the same list as with that type once. The server removes the repeat. There is no limit on the number of values.
+- What does the same type given twice return? 200, the same list as with that type once. The server removes the repeat.
+- Is there a limit on the number of `type` values? Yes: after spaces and repeats are removed, no more values than there are media types. The limit grows when a type is added. A request over the limit returns the same 400 as an unknown value; there is no separate message.
+- What text does the error for unknown or empty values have? It names the invalid values and lists the allowed ones, such as `Invalid type: "comic", "". Expected one of: book, movie, series, game.`
 - Does a value with spaces around a type count as that type? Yes: spaces before and after a value are removed. A value of only spaces is empty.
 - When several values are invalid, how many messages does `errors.type` hold? One message that names all invalid values.
 - What does an unknown type return? 400 with a field error for `type`, also next to known types. Values are case-sensitive. All errors of the request come in one response.

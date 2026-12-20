@@ -28,9 +28,38 @@ export const updateMediaSchema = z
     when: (payload) => payload.issues.length === 0,
   });
 
+function isMediaType(value: string): value is MediaTypeValue {
+  return (mediaTypeSchema.options as string[]).includes(value);
+}
+
+// One `type` comes as a string, a repeated one as an array of strings.
+// Repeats are removed, so the result holds at most one value per media type.
+// All unknown or empty values are reported in one message.
+const typeFilterSchema = z
+  .union([z.string(), z.array(z.string())])
+  .transform((input, ctx) => {
+    const values = [
+      ...new Set(
+        (Array.isArray(input) ? input : [input]).map((value) => value.trim()),
+      ),
+    ];
+    const invalid = values.filter((value) => !isMediaType(value));
+    if (invalid.length > 0) {
+      ctx.addIssue({
+        code: "custom",
+        message:
+          `Invalid type: ${invalid.map((value) => JSON.stringify(value)).join(", ")}. ` +
+          `Expected one of: ${mediaTypeSchema.options.join(", ")}.`,
+      });
+      return z.NEVER;
+    }
+    return values.filter(isMediaType);
+  });
+
 export const listMediaQuerySchema = z
   .object({
     status: mediaStatusSchema.optional(),
+    type: typeFilterSchema.optional(),
     page: z.coerce.number().int().min(1).default(1),
     perPage: z.coerce.number().int().min(1).max(100).default(20),
     sort: z.enum(["rating"]).optional(),
@@ -49,6 +78,7 @@ export const mediaIdParamsSchema = z.object({
   id: z.coerce.number().int().min(1).max(2147483647),
 });
 
+export type MediaTypeValue = z.infer<typeof mediaTypeSchema>;
 export type MediaStatusValue = z.infer<typeof mediaStatusSchema>;
 export type CreateMediaInput = z.infer<typeof createMediaSchema>;
 export type UpdateMediaInput = z.infer<typeof updateMediaSchema>;
