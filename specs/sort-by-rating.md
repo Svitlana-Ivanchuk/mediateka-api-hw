@@ -54,6 +54,8 @@ A user can see their media list ordered by rating, best or worst first, so that 
 - An item leaves completed: per `PRD.md` it loses its rating, so with `sort` it moves to the group without a rating.
 - A page past the last one: the same result as without `sort`.
 - Items of another user never appear, with or without `sort`.
+- An unknown `order` without `sort`, such as `?order=up`: 400, and `errors.order` holds two messages, the unknown value and the missing `sort`.
+- An unknown `sort` with a valid `order`, such as `?sort=x&order=asc`: 400 with an error for `sort` only, because `sort` is present.
 
 ## Out of scope
 
