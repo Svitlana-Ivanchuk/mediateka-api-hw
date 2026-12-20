@@ -10,7 +10,7 @@ It is a learning project. It has no real users, and all data is fictional.
 
 - Account: register, log in, log out, see the current user.
 - Media list: add, view, edit and delete items.
-- Browse: newest items first, in pages, with an optional status filter.
+- Browse: newest items first, in pages, with an optional status filter and an optional sort by rating.
 - Completion: rate a completed item and see when it was completed.
 
 ## Business rules
@@ -39,6 +39,10 @@ Rules marked **(confirmed)** were confirmed by the product owner. The others des
 ### List
 
 - A page has 20 items by default and 100 at most.
+- The client may ask to sort the list by rating. Without it, the newest items come first. **(confirmed)**
+- The rating sort puts the highest rating first by default. The client may pick the lowest first instead. **(confirmed)**
+- Items without a rating always come last in the rating sort. **(confirmed)**
+- Items with the same rating come newest first. **(confirmed)**
 
 ## Open questions
 

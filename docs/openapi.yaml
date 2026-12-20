@@ -157,7 +157,13 @@ paths:
     get:
       tags: [media]
       summary: List media items
-      description: Newest items first, in pages, with an optional status filter.
+      description: |
+        Newest items first, in pages, with an optional status filter.
+
+        With `sort=rating`, items are sorted by rating instead: the highest
+        rating first, or the lowest with `order=asc`. Items without a rating
+        come last in both directions. Items with the same rating come newest
+        first. The status filter applies first, then the sort, then the pages.
       operationId: listMedia
       security:
         - cookieAuth: []
@@ -165,6 +171,8 @@ paths:
         - $ref: "#/components/parameters/StatusFilter"
         - $ref: "#/components/parameters/Page"
         - $ref: "#/components/parameters/PerPage"
+        - $ref: "#/components/parameters/Sort"
+        - $ref: "#/components/parameters/Order"
       responses:
         "200":
           description: One page of items.
@@ -335,6 +343,29 @@ components:
         minimum: 1
         maximum: 100
         default: 20
+    Sort:
+      name: sort
+      in: query
+      required: false
+      description: |
+        Sort the items by rating. Without it, the newest items come first.
+        Values are case-sensitive. A repeated parameter returns 400.
+      schema:
+        type: string
+        enum: [rating]
+    Order:
+      name: order
+      in: query
+      required: false
+      description: |
+        The direction of the rating sort: `desc` puts the highest rating
+        first, `asc` the lowest. The default is `desc`. Requires `sort`:
+        `order` without `sort` returns 400. Values are case-sensitive. A
+        repeated parameter returns 400.
+      # No `default` here: Swagger UI would then send `order` without `sort`.
+      schema:
+        type: string
+        enum: [asc, desc]
   schemas:
     User:
       type: object
