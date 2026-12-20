@@ -7,6 +7,7 @@ REST API for a personal media list. Node runs the `.ts` files directly; there is
 - `PRD.md`: product behaviour, business rules and open questions. Read it before you add or change an endpoint, a validation rule, or anything that touches status, rating, completion date, deletion or access. If the task depends on an open question there, or the task or the code contradicts a rule there, stop and ask the user.
 - `ROADMAP.md`: planned tasks in priority order. Read it when you pick the next task or plan new work.
 - `specs/`: one spec per feature. Read the feature's spec before you plan or build that feature.
+- `docs/openapi.yaml`: the OpenAPI description, served at `/docs`. When an endpoint changes, update `docs/openapi.yaml` together with the code. `npm test` checks only the routes, not the fields.
 
 ## Checks
 

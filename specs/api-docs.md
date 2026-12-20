@@ -69,4 +69,9 @@ A client developer can learn the whole API, and try every endpoint, from one pag
 
 ## Open questions
 
-None. If a new question comes up while you build the feature, ask the user and record the answer here.
+None open. If a new question comes up while you build the feature, ask the user and record the answer here.
+
+Answered:
+
+- Which 401 examples? One shared example, `Unauthorized`, for the protected endpoints, and one example for `POST /auth/login`, `Invalid email or password`, so that every example shows the real message.
+- Which status codes does an endpoint list? Only the codes that its own logic returns: 400 only where the endpoint validates input. The endpoints do not list 500. The general description says that malformed JSON returns 400 on any request and that an internal error returns 500.
