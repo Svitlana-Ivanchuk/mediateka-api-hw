@@ -5,6 +5,7 @@ REST API for a personal media list. Node runs the `.ts` files directly; there is
 ## Docs
 
 - `PRD.md`: product behaviour, business rules and open questions. Read it before you add or change an endpoint, a validation rule, or anything that touches status, rating, completion date, deletion or access. If the task depends on an open question there, or the task or the code contradicts a rule there, stop and ask the user.
+- `ROADMAP.md`: planned tasks in priority order. Read it when you pick the next task or plan new work.
 
 ## Checks
 
