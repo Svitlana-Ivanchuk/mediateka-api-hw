@@ -32,7 +32,7 @@ Rules marked **(confirmed)** were confirmed by the product owner. The others des
 - The status is planned, in progress or completed. A new item is planned by default. Any status can change to any other.
 - A rating is a whole number from 1 to 5. Only a completed item can have one.
 - The server sets the completion date when an item becomes completed. The client cannot set or change it. **(confirmed)**
-- When an item leaves completed, its rating and completion date are deleted permanently. **(confirmed)**
+- When an item leaves completed, its rating and completion date are deleted permanently. This rule is under review: see Open questions.
 - An edit that keeps an item completed keeps its completion date.
 - Days and months are counted in UTC. **(confirmed)** No feature uses this yet.
 
@@ -42,10 +42,11 @@ Rules marked **(confirmed)** were confirmed by the product owner. The others des
 
 ## Open questions
 
-| Question                                                                   | What the code does now                                     |
-| -------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| Can a user have two items with the same title and type?                    | Allows it.                                                 |
-| Can a user remove the rating of a completed item, or is a rating required? | The rating is optional. It can be changed but not removed. |
-| Can a deleted item be restored?                                            | Deletes it permanently.                                    |
-| Are more statuses needed, for example "dropped"?                           | Has three statuses.                                        |
-| Are limits needed, for example on login attempts or items per user?        | Has none.                                                  |
+| Question                                                                                                                                                                                                                                                  | What the code does now                                     |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| Can a user have two items with the same title and type?                                                                                                                                                                                                   | Allows it.                                                 |
+| Can a user remove the rating of a completed item, or is a rating required?                                                                                                                                                                                | The rating is optional. It can be changed but not removed. |
+| Can a deleted item be restored?                                                                                                                                                                                                                           | Deletes it permanently.                                    |
+| Are more statuses needed, for example "dropped"?                                                                                                                                                                                                          | Has three statuses.                                        |
+| Are limits needed, for example on login attempts or items per user?                                                                                                                                                                                       | Has none.                                                  |
+| When an item leaves completed, should it keep its last rating and completion date, so that the user sees the last result before a re-read? Proposal: keep them; a new completion replaces them. This conflicts with "Only a completed item can have one". | Deletes them permanently.                                  |
